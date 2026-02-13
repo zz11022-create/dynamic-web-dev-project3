@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zhaoquan Zheng HW3</title>
+
+    <!-- Cute fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Fredoka:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="brand-bubble">Zhaoquan Zheng</span>
+      </div>
+
+      <h1 class="title">
+        <span class="title-big">HTTP DOGS</span>
+        <span class="title-sub">PROFILE CENTER</span>
+      </h1>
+
+      <p class="subtitle">
+        Click <b>Generate</b> to adopt a random status-code pup. Save them in your heart 💗
+      </p>
+
+      <div class="controls">
+        <div class="tabs" role="tablist" aria-label="Status code category">
+          <button class="tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="tab" data-filter="2xx" role="tab" aria-selected="false">2xx</button>
+          <button class="tab" data-filter="3xx" role="tab" aria-selected="false">3xx</button>
+          <button class="tab" data-filter="4xx" role="tab" aria-selected="false">4xx</button>
+          <button class="tab" data-filter="5xx" role="tab" aria-selected="false">5xx</button>
+        </div>
+
+        <button id="generateBtn" class="cta">
+          <span class="paw">🐾</span>
+          Generate
+        </button>
+
+        <label class="toggle">
+          <input id="rareToggle" type="checkbox" />
+          <span class="toggle-ui"></span>
+          <span class="toggle-text">Include rare codes</span>
+        </label>
+      </div>
+    </header>
+
+    <main class="stage">
+      <button id="prevBtn" class="nav nav-left" aria-label="Previous dog" disabled>
+        <span class="nav-icon">←</span>
+      </button>
+
+      <section class="card-wrap" aria-live="polite">
+        <div class="card">
+          <div class="img-frame">
+            <div class="img-skeleton" id="skeleton">
+              <div class="skeleton-paw">🐾</div>
+              <div class="skeleton-text">Fetching a pup…</div>
+            </div>
+            <img id="dogImg" alt="HTTP dog" />
+            <div class="code-badge" id="codeBadge">—</div>
+          </div>
+
+          <div class="profile">
+            <div class="profile-top">
+              <h2 id="dogName" class="dog-name">No pup yet</h2>
+              <div class="chips">
+                <span class="chip chip-pink" id="dogGroup">—</span>
+                <span class="chip chip-blue" id="dogPronouns">—</span>
+              </div>
+            </div>
+
+            <div class="grid">
+              <div class="row">
+                <span class="k">Breed</span>
+                <span class="v" id="dogBreed">—</span>
+              </div>
+              <div class="row">
+                <span class="k">Personality</span>
+                <span class="v" id="dogPersonality">—</span>
+              </div>
+              <div class="row">
+                <span class="k">Catchphrase</span>
+                <span class="v" id="dogCatchphrase">—</span>
+              </div>
+              <div class="row">
+                <span class="k">Special Skill</span>
+                <span class="v" id="dogSkill">—</span>
+              </div>
+              <div class="row">
+                <span class="k">Favorite Treat</span>
+                <span class="v" id="dogTreat">—</span>
+              </div>
+            </div>
+
+            <div class="note">
+              <div class="note-title">Adoption Note</div>
+              <div class="note-body" id="dogNote">Generate your first dog to see their story ✨</div>
+            </div>
+
+            <div class="actions">
+              <button id="saveBtn" class="btn btn-secondary" disabled>Save 💾</button>
+              <button id="shareBtn" class="btn btn-secondary" disabled>Share 🔗</button>
+              <button id="againBtn" class="btn btn-primary" disabled>Try again ✨</button>
+            </div>
+
+            <div class="tiny" id="hint">
+              Tip: Use ← / → keys to navigate history.
+            </div>
+          </div>
+        </div>
+
+        <aside class="favorites">
+          <div class="fav-head">
+            <div class="fav-title">Favorites</div>
+            <button id="clearFavBtn" class="mini-btn">Clear</button>
+          </div>
+          <div id="favList" class="fav-list">
+            <div class="fav-empty">No favorites yet. Save a pup 💗</div>
+          </div>
+        </aside>
+      </section>
+
+      <button id="nextBtn" class="nav nav-right" aria-label="Next dog" disabled>
+        <span class="nav-icon">→</span>
+      </button>
+    </main>
+
+    <footer class="footer">
+      <span>Images from http.dog • Built with HTML/CSS/JS</span>
+    </footer>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
+
+
+
